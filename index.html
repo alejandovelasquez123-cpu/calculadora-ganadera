@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Ganadera Profesional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --primary: #15803d;
+            --primary-dark: #166534;
+            --success: #16a34a;
+            --success-bg: #f0fdf4;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #166534 0%, #15803d 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .header h1 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 65ch;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--primary-dark);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        input {
+            padding: 0.9rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .result-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .metric-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .metric-card .label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .metric-card .value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .status-message {
+            padding: 1rem 1.25rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-align: center;
+            font-size: 1.05rem;
+        }
+
+        .status-ok {
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid #86efac;
+        }
+
+        .status-loss {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid #fca5a5;
+        }
+
+        @media (max-width: 640px) {
+            .card, .header {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <h1>Calculadora Ganadera Profesional</h1>
+            <p>Evalúa la productividad diaria de tu hato lechero: producción total, ingresos brutos y ganancia neta estimada. Ideal para fincas en Antioquia y Colombia.</p>
+        </header>
+
+        <section class="card">
+            <h2>Datos de operación diaria</h2>
+
+            <!-- Aquí iría tu backend (Flask/Jinja) o puedes usar JS puro para demo -->
+            <form method="POST" action="">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="num_vacas">Número de vacas en ordeño</label>
+                        <input 
+                            type="number" 
+                            id="num_vacas" 
+                            name="num_vacas" 
+                            min="1" 
+                            step="1" 
+                            required 
+                            placeholder="Ej: 25" 
+                            value="{{ form_data.num_vacas|default('') }}"
+                            title="Cantidad de vacas ordeñadas diariamente"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="litros_por_vaca">Litros promedio por vaca/día</label>
+                        <input 
+                            type="number" 
+                            id="litros_por_vaca" 
+                            name="litros_por_vaca" 
+                            step="0.1" 
+                            min="0" 
+                            required 
+                            placeholder="Ej: 18.5 (promedio Antioquia ~12–25 L)"
+                            value="{{ form_data.litros_por_vaca|default('') }}"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="precio_por_litro">Precio de venta por litro (COP)</label>
+                        <input 
+                            type="number" 
+                            id="precio_por_litro" 
+                            name="precio_por_litro" 
+                            step="1" 
+                            min="0" 
+                            required 
+                            placeholder="Ej: 2100 (promedio finca 2025–2026 ~1800–2400)"
+                            value="{{ form_data.precio_por_litro|default('') }}"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gastos_diarios">Gastos operativos diarios totales (COP)</label>
+                        <input 
+                            type="number" 
+                            id="gastos_diarios" 
+                            name="gastos_diarios" 
+                            step="1" 
+                            min="0" 
+                            required 
+                            placeholder="Ej: 120000 (alimento, mano de obra, insumos…)"
+                            value="{{ form_data.gastos_diarios|default('') }}"
+                        >
+                    </div>
+
+                    <div class="full-width">
+                        <button type="submit" class="btn">Calcular Rentabilidad Diaria</button>
+                    </div>
+                </div>
+            </form>
+
+            {% if resultado %}
+                {% if resultado.error %}
+                    <div class="status-message status-loss" style="margin-top: 1.5rem;">
+                        {{ resultado.error }}
+                    </div>
+                {% else %}
+                    <div class="result-section">
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="label">Producción total diaria</div>
+                                <div class="value">{{ "%.1f"|format(resultado.produccion_total) }} L</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="label">Ingresos brutos diarios</div>
+                                <div class="value">${{ "{:,.0f}".format(resultado.ingresos) }}</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="label">Ganancia neta diaria</div>
+                                <div class="value ${ 'positive' if resultado.ganancia >= 0 else 'negative' }">
+                                    ${{ "{:,.0f}".format(resultado.ganancia) }}
+                                </div>
+                            </div>
+                        </div>
+
+                        {% if resultado.ganancia >= 0 %}
+                            <div class="status-message status-ok">
+                                ✓ Operación rentable – los ingresos superan los costos diarios.
+                            </div>
+                        {% else %}
+                            <div class="status-message status-loss">
+                                ⚠ Operación con pérdidas – analiza costos fijos y precio de venta.
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% endif %}
+        </section>
+    </div>
+
+</body>
+</html>

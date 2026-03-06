@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora Ganadera</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; max-width: 760px; }
+    form { display: grid; gap: 0.75rem; }
+    label { font-weight: 600; }
+    input { padding: 0.5rem; width: 100%; box-sizing: border-box; }
+    button { padding: 0.6rem 1rem; width: fit-content; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-top: 1rem; }
+    .msg { padding: 0.6rem; border-radius: 6px; margin-top: 0.5rem; }
+    .success { background: #eaf8ea; border: 1px solid #b6e2b6; }
+    .warning { background: #fff6e5; border: 1px solid #f2d39b; }
+    .error { background: #fdeaea; border: 1px solid #f1b9b9; }
+  </style>
+</head>
+<body>
+  <h1>Calculadora Ganadera</h1>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="msg {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="post">
+    <div>
+      <label for="num_vacas">Numero de vacas</label>
+      <input id="num_vacas" name="num_vacas" value="{{ form_data.num_vacas }}" required>
+    </div>
+
+    <div>
+      <label for="litros_por_vaca">Litros por vaca al dia</label>
+      <input id="litros_por_vaca" name="litros_por_vaca" value="{{ form_data.litros_por_vaca }}" required>
+    </div>
+
+    <div>
+      <label for="precio_por_litro">Precio por litro ($)</label>
+      <input id="precio_por_litro" name="precio_por_litro" value="{{ form_data.precio_por_litro }}" required>
+    </div>
+
+    <div>
+      <label for="gastos_diarios">Gastos diarios ($)</label>
+      <input id="gastos_diarios" name="gastos_diarios" value="{{ form_data.gastos_diarios }}" required>
+    </div>
+
+    <button type="submit">Calcular</button>
+  </form>
+
+  {% if resultado and not resultado.error %}
+    <div class="card">
+      <h2>Resultado</h2>
+      <p>Produccion total: {{ resultado.produccion_total }} litros/dia</p>
+      <p>Ingresos: ${{ resultado.ingresos }}</p>
+      <p>Ganancia: ${{ resultado.ganancia }}</p>
+    </div>
+  {% endif %}
+</body>
+</html>
